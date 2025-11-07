@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BrainBox — Bepul onlayn ta'lim</title>
+  <style>
+    :root{
+      --bg:#071812;
+      --panel:#0c2b22;
+      --accent:#2ecc71;
+      --muted:#9dbcae;
+      --glass: rgba(255,255,255,0.03);
+      --card: rgba(255,255,255,0.03);
+      --text:#e6fff4;
+      --border:rgba(255,255,255,0.03);
+      --logo-bg:conic-gradient(from 100deg at 50% 50%, #083922, #0f573c, #17a05a,#2ecc71);
+      --btn-text:#fff;
+      --maxw:1200px;
+      --radius:14px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    [data-theme="light"]{
+      --bg:#f0f9f5;
+      --panel:#ffffff;
+      --accent:#27ae60;
+      --muted:#5a7a6d;
+      --glass: rgba(0,0,0,0.03);
+      --card: rgba(0,0,0,0.02);
+      --text:#0a2419;
+      --border:rgba(0,0,0,0.08);
+      --logo-bg:conic-gradient(from 100deg at 50% 50%, #27ae60, #2ecc71, #52d98c,#7ee5a8);
+      --btn-text:#fff;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;background:linear-gradient(180deg,var(--bg) 0%, var(--panel) 100%);color:var(--text);line-height:1.45;
+      -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;padding-bottom:60px;transition:background 0.4s ease, color 0.4s ease;
+    }
+    a{color:var(--accent);text-decoration:none}
+    .wrap{max-width:var(--maxw);margin:0 auto;padding:28px}
+
+    /* Header */
+    header{position:sticky;top:12px;z-index:60}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(180deg, var(--glass), var(--card));padding:12px;border-radius:12px;border:1px solid var(--border);backdrop-filter: blur(6px);transition:all 0.3s ease}
+    .logo{display:flex;gap:12px;align-items:center}
+    .logo .mark{width:44px;height:44px;border-radius:10px;background:var(--logo-bg);display:grid;place-items:center;box-shadow:0 6px 18px rgba(46,204,113,0.06);transition:all 0.3s ease}
+    .logo h1{font-size:18px;margin:0;letter-spacing:0.4px}
+    nav ul{display:flex;gap:12px;list-style:none;margin:0;padding:0}
+    nav li{padding:6px 10px;border-radius:8px}
+    nav li a{color:var(--muted);font-weight:600;font-size:14px;transition:color 0.3s ease}
+    .btn{background:linear-gradient(90deg,var(--accent), #19b56b);color:var(--btn-text);padding:10px 14px;border-radius:10px;font-weight:700;border:none;cursor:pointer;box-shadow:0 8px 20px rgba(6,39,30,0.25);transition:all 0.3s ease}
+    .btn:hover{transform:translateY(-1px);box-shadow:0 10px 25px rgba(6,39,30,0.35)}
+    .ghost{background:transparent;border:1px solid var(--border);padding:8px 12px;border-radius:10px;color:var(--muted);transition:all 0.3s ease;cursor:pointer}
+    .ghost:hover{border-color:var(--accent);color:var(--accent)}
+    .theme-toggle{background:transparent;border:1px solid var(--border);padding:8px;border-radius:10px;cursor:pointer;color:var(--muted);font-size:20px;width:40px;height:40px;display:grid;place-items:center;transition:all 0.3s ease}
+    .theme-toggle:hover{border-color:var(--accent);transform:rotate(15deg)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;padding:56px 0;align-items:center}
+    .eyebrow{display:inline-block;background:linear-gradient(90deg, rgba(46,204,113,0.12), rgba(46,204,113,0.06));color:var(--accent);padding:6px 10px;border-radius:999px;font-weight:700;font-size:13px;transition:all 0.3s ease}
+    h2{font-size:40px;margin:12px 0 8px;transition:color 0.3s ease}
+    p.lead{color:var(--muted);font-size:16px;margin-bottom:18px;transition:color 0.3s ease}
+    .hero-cta{display:flex;gap:12px}
+
+    .card{background:var(--card);padding:18px;border-radius:12px;border:1px solid var(--border);transition:all 0.3s ease}
+    .stat{display:flex;gap:14px;align-items:center}
+    .stat strong{font-size:20px}
+
+    /* Directions */
+    .directions{display:flex;gap:14px;flex-wrap:wrap}
+    .dir{flex:1 1 220px;padding:18px;border-radius:12px;background:linear-gradient(180deg, var(--glass), var(--card));border:1px solid var(--border);transition:all 0.3s ease}
+    .dir:hover{transform:translateY(-2px);border-color:var(--accent)}
+    .dir h3{margin:8px 0}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:var(--card);font-weight:700;transition:all 0.3s ease}
+
+    /* Teachers & Courses */
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .teacher{padding:12px;border-radius:12px;background:linear-gradient(180deg, var(--glass), var(--card));display:flex;gap:12px;align-items:center;transition:all 0.3s ease;border:1px solid var(--border)}
+    .teacher:hover{transform:translateY(-2px);border-color:var(--accent)}
+    .avatar{width:72px;height:72px;border-radius:12px;background:linear-gradient(135deg,#133e2e,#16674a);display:grid;place-items:center;font-weight:800;color:#e7fff5}
+    [data-theme="light"] .avatar{background:linear-gradient(135deg,#27ae60,#2ecc71)}
+    .course{padding:12px;border-radius:10px;background:var(--card);border:1px solid var(--border);transition:all 0.3s ease}
+    .course:hover{transform:translateY(-2px);border-color:var(--accent)}
+
+    /* Advantages */
+    .icons{display:flex;gap:14px;flex-wrap:wrap}
+    .icon{flex:1 1 180px;padding:12px;border-radius:10px;background:linear-gradient(180deg, var(--glass), var(--card));display:flex;gap:12px;align-items:center;border:1px solid var(--border);transition:all 0.3s ease}
+    .icon:hover{transform:translateY(-2px);border-color:var(--accent)}
+    .dot{width:46px;height:46px;border-radius:10px;background:linear-gradient(90deg,#0e4b36,#1aa76a);display:grid;place-items:center;font-weight:900}
+    [data-theme="light"] .dot{background:linear-gradient(90deg,#27ae60,#2ecc71)}
+
+    /* Testimonials */
+    .test-list{display:flex;gap:12px;overflow:auto;padding-bottom:6px}
+    .test{min-width:280px;padding:14px;border-radius:12px;background:linear-gradient(180deg, var(--glass), var(--card));border:1px solid var(--border);transition:all 0.3s ease}
+    .test:hover{transform:translateY(-2px);border-color:var(--accent)}
+
+    /* CTA big */
+    .big-cta{display:flex;justify-content:space-between;align-items:center;padding:22px;border-radius:16px;background:linear-gradient(90deg, rgba(46,204,113,0.06), rgba(46,204,113,0.03));border:1px solid rgba(46,204,113,0.06);transition:all 0.3s ease}
+
+    footer{margin-top:28px;padding:18px;color:var(--muted);font-size:14px;transition:color 0.3s ease}
+
+    /* Responsive */
+    @media(max-width:1000px){.hero{grid-template-columns:1fr 320px}}
+    @media(max-width:840px){.hero{grid-template-columns:1fr}.grid-3{grid-template-columns:repeat(2,1fr)}nav ul{display:none}.mobile-show{display:flex}}
+    @media(max-width:560px){.grid-3{grid-template-columns:1fr}.directions{flex-direction:column}.wrap{padding:18px}h2{font-size:28px}.logo h1{font-size:16px}}
+
+    /* Small animations */
+    .fade{opacity:0;transform:translateY(10px);transition:all 500ms cubic-bezier(.1,.9,.2,1)}
+    .fade.in{opacity:1;transform:none}
+    .glow{box-shadow:0 0 18px rgba(46,204,113,0.08)}
+
+    /* tiny util */
+    .muted{color:var(--muted)}
+    .center{text-align:center}
+    .mb{margin-bottom:14px}
+
+    input, select{transition:all 0.3s ease}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="nav">
+        <div class="logo">
+          <div class="mark">B</div>
+          <div>
+            <h1>BrainBox</h1>
+            <div class="muted" style="font-size:12px;">Bepul onlayn ta'lim</div>
+          </div>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="#about">Loyiha haqida</a></li>
+            <li><a href="#courses">Kurslar</a></li>
+            <li><a href="#teachers">O'qituvchilar</a></li>
+            <li><a href="#contacts">Aloqa</a></li>
+          </ul>
+        </nav>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="theme-toggle" onclick="toggleTheme()" title="Mavzu o'zgartirish">
+            <span id="theme-icon">🌙</span>
+          </button>
+          <button class="ghost" onclick="openSignup()">Qo'shilish</button>
+          <button class="btn" onclick="openSignup()">Bepul boshlash</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div>
+        <span class="eyebrow">Yangi oqim</span>
+        <h2 class="mb">BrainBox — Bepul ta'lim. Har joyda.</h2>
+        <p class="lead">Dasturlash, ingliz tili va biznes bo'yicha onlayn kurslar. Tajribali mentorlar, amaliy mashqlar va qo'llab-quvvatlovchi hamjamiyat.</p>
+        <div class="hero-cta mb">
+          <button class="btn" onclick="openSignup()">Ro'yxatdan o'tish</button>
+          <button class="ghost">Kurslarni ko'rish</button>
+        </div>
+        <div class="card mb">
+          <div class="stat"><div style="font-size:22px;font-weight:800;color:var(--accent)">12k+</div><div class="muted">talabalar</div></div>
+          <div style="height:6px;background:var(--card);border-radius:10px;margin-top:10px;overflow:hidden"><div style="width:68%;height:100%;background:linear-gradient(90deg,var(--accent),#19b56b)"></div></div>
+        </div>
+        <div class="card">
+          <strong>Keyingi oqim:</strong>
+          <div class="muted">1 noyabr 2025 — ro'yxatdan o'tish ochiq</div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card">
+          <h3>Nega BrainBox?</h3>
+          <p class="muted">Qisqa kurslar, amaliy mashqlar va haqiqiy loyihalar. Yondashuv — sodda bosqichdan murakkabgacha.</p>
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+            <div class="pill">Onlayn</div>
+            <div class="pill">Bepul</div>
+            <div class="pill">Sertifikat</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="fade">
+      <div class="mb"><h3>Loyiha haqida</h3>
+      <p class="muted">BrainBox — notijorat ta'lim platformasi. Bizning missiyamiz — har bir kishiga byudjet va geografiyadan qat'i nazar o'qish imkonini berish. Barcha kurslar bepul, darslar onlayn o'tkaziladi, mentorlar va volontyorlar tomonidan qo'llab-quvvatlanadi.</p></div>
+    </section>
+
+    <!-- Directions -->
+    <section class="fade">
+      <h3>Yo'nalishlar</h3>
+      <div class="directions mb">
+        <div class="dir">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <h3>Dasturlash</h3>
+            <div class="pill">Amaliy</div>
+          </div>
+          <p class="muted">Kurslar: Python asoslari, Web-dasturlash, Algoritmlar va ma'lumot tuzilmalari.</p>
+        </div>
+        <div class="dir">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <h3>Ingliz tili</h3>
+            <div class="pill">So'zlashuv</div>
+          </div>
+          <p class="muted">Kurslar: A1–B2, Suhbat klubi, Imtihonlarga tayyorgarlik.</p>
+        </div>
+        <div class="dir">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <h3>Biznes</h3>
+            <div class="pill">Amaliy</div>
+          </div>
+          <p class="muted">Kurslar: Marketing asoslari, Startap moliyasi, Soft skills.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Courses -->
+    <section id="courses" class="fade">
+      <h3>Kurslar</h3>
+      <div class="grid-3 mb">
+        <div class="course">
+          <strong>Python asoslari</strong>
+          <div class="muted">8 dars • Amaliy mashqlar</div>
+        </div>
+        <div class="course">
+          <strong>HTML & CSS — boshlang'ich</strong>
+          <div class="muted">10 dars • Loyixa: landing</div>
+        </div>
+        <div class="course">
+          <strong>Ingliz tili: So'zlashuv A2→B1</strong>
+          <div class="muted">12 dars • Suhbat klublari</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Teachers -->
+    <section id="teachers" class="fade">
+      <h3>O'qituvchilar</h3>
+      <div class="grid-3 mb">
+        <div class="teacher">
+          <div class="avatar">AL</div>
+          <div>
+            <strong>Alijon Umidov</strong>
+            <div class="muted">Dasturlash • Python</div>
+          </div>
+        </div>
+        <div class="teacher">
+          <div class="avatar">SA</div>
+          <div>
+            <strong>Sarvinoz Maxkamova</strong>
+            <div class="muted">Ingliz tili • So'zlashuv</div>
+          </div>
+        </div>
+        <div class="teacher">
+          <div class="avatar">DJ</div>
+          <div>
+            <strong>Doniyor Tur'gunov</strong>
+            <div class="muted">Biznes • Marketing</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Advantages -->
+    <section class="fade">
+      <h3>Afzalliklar</h3>
+      <div class="icons mb">
+        <div class="icon"><div class="dot">✓</div><div><strong>Bepul</strong><div class="muted">Barcha materiallar bepul</div></div></div>
+        <div class="icon"><div class="dot">🌐</div><div><strong>Onlayn</strong><div class="muted">Har joydan o'qish imkoniyati</div></div></div>
+        <div class="icon"><div class="dot">👩‍🏫</div><div><strong>Mentorlik</strong><div class="muted">O'qituvchilardan fikr-mulohaza</div></div></div>
+        <div class="icon"><div class="dot">📁</div><div><strong>Loyihalar</strong><div class="muted">Portfolio va sertifikatlar</div></div></div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="fade">
+      <h3>Fikrlar</h3>
+      <div class="test-list mb">
+        <div class="test">
+          <strong>Malika</strong>
+          <div class="muted">Python kursi orqali stajirovkaga kirdim. O'qituvchilar ajoyib.</div>
+        </div>
+        <div class="test">
+          <strong>Umid</strong>
+          <div class="muted">Suhbat klubi so'zlashuvga ishonch berdi.</div>
+        </div>
+        <div class="test">
+          <strong>Nilufar</strong>
+          <div class="muted">Biznes kursi mening loyiham asosini yaratdi.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Big CTA -->
+    <section class="fade">
+      <div class="big-cta mb">
+        <div>
+          <h3>BrainBoxga qo'shil</h3>
+          <div class="muted">Bepul kurslar, mentorlar va loyihalar — bugunoq boshlang.</div>
+        </div>
+        <div style="display:flex;gap:12px">
+          <button class="ghost" onclick="openSignup()">Ko'proq bilish</button>
+          <button class="btn" onclick="openSignup()">Ro'yxatdan o'tish</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacts / Footer -->
+    <footer id="contacts" class="fade">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>
+          <strong>BrainBox</strong>
+          <div class="muted">Telegram: @brainbox | Instagram: @brainbox_edu</div>
+        </div>
+        <div class="muted">© BrainBox — Bepul ta'lim • 2025</div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Signup modal (simple) -->
+  <div id="modal" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:120">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse at center, rgba(0,0,0,0.6), rgba(0,0,0,0.8));backdrop-filter: blur(2px)" onclick="closeSignup()"></div>
+    <div style="position:relative;max-width:520px;width:94%;background:var(--panel);padding:22px;border-radius:14px;border:1px solid var(--border);box-shadow:0 20px 60px rgba(2,20,16,0.6)">
+      <h3>Kurslarga ro'yxatdan o'tish</h3>
+      <p class="muted">Ismingiz va emailingizni qoldiring — biz yozamiz</p>
+      <form id="signup" onsubmit="event.preventDefault();submitForm()" style="display:flex;flex-direction:column;gap:10px;margin-top:8px">
+        <input name="name" placeholder="Ism" style="padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text)">
+        <input name="email" placeholder="Email" style="padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text)">
+        <select name="direction" style="padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text)">
+          <option>Yo'nalishni tanlang</option>
+          <option>Dasturlash</option>
+          <option>Ingliz tili</option>
+          <option>Biznes</option>
+        </select>
+        <div style="display:flex;gap:8px;justify-content:flex-end">
+          <button type="button" class="ghost" onclick="closeSignup()">Bekor qilish</button>
+          <button class="btn">Yuborish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Theme toggle function
+    function toggleTheme() {
+      const html = document.documentElement;
+      const icon = document.getElementById('theme-icon');
+      const currentTheme = html.getAttribute('data-theme');
+      
+      if (currentTheme === 'light') {
+        html.removeAttribute('data-theme');
+        icon.textContent = '🌙';
+        try {
+          localStorage.setItem('brainbox-theme', 'dark');
+        } catch(e) {
+          console.log('localStorage not available');
+        }
+      } else {
+        html.setAttribute('data-theme', 'light');
+        icon.textContent = '☀️';
+        try {
+          localStorage.setItem('brainbox-theme', 'light');
+        } catch(e) {
+          console.log('localStorage not available');
+        }
+      }
+    }
+
+    // Load saved theme on page load
+    (function loadTheme() {
+      try {
+        const savedTheme = localStorage.getItem('brainbox-theme');
+        const icon = document.getElementById('theme-icon');
+        if (savedTheme === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+          if (icon) icon.textContent = '☀️';
+        }
+      } catch(e) {
+        console.log('localStorage not available');
+      }
+    })();
+
+    // Smooth scrolling for header links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const id = a.getAttribute('href');
+        if (id === '#') return;
+        const target = document.querySelector(id);
+        if (target) {
+          target.scrollIntoView({behavior: 'smooth', block: 'start'});
+        }
+      });
+    });
+
+    // Modal controls
+    function openSignup() {
+      document.getElementById('modal').style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+    
+    function closeSignup() {
+      document.getElementById('modal').style.display = 'none';
+      document.body.style.overflow = 'auto';
+    }
+    
+    function submitForm() {
+      closeSignup();
+      alert('Rahmat! Sizning arizangiz yuborildi (placeholder).');
+    }
+
+    // Reveal on scroll
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          obs.unobserve(e.target);
+        }
+      });
+    }, {threshold: 0.12});
+    
+    document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+
+    // Close modal with Escape key
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeSignup();
+    });
+  </script>
+</body>
+</html>
